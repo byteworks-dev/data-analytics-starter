@@ -1,8 +1,8 @@
 import sqlite3
 import pandas as pd
-from src.analysis import analyze_customers, analyze_orders, find_top_revenue_city, find_best_revenue_day, analyze_monthly_revenue
+from src.analysis import analyze_customers, analyze_orders, find_top_revenue_city, find_best_revenue_day, analyze_monthly_revenue, segment_customers, analyze_customer_segments
 from src.database import execute_sql_file
-from src.visualization import (plot_customers_per_city, plot_revenue_per_city, plot_revenue_per_day, plot_revenue_per_month)
+from src.visualization import (plot_customers_per_city, plot_revenue_per_city, plot_revenue_per_day, plot_revenue_per_month, plot_revenue_per_segment)
 
 # ==========================================
 # 1. FUNKTIONEN
@@ -60,6 +60,32 @@ try:
 
     print("\nAlle Bestellungen:")
     print(orders)
+
+    customer_segmentation = execute_sql_file(
+        cursor,
+        "sql/16_customer_segmentation.sql"
+    )
+
+    customer_segmentation_df = pd.DataFrame(
+        customer_segmentation,
+        columns=["customer_name", "city", "order_count", "total_revenue"]
+    )
+    print("\nKundensegmentierung:")
+    print(customer_segmentation_df)
+
+    customer_segmentation_df = segment_customers(customer_segmentation_df)
+    print("\nKundensegmente:")
+    print(customer_segmentation_df)
+
+    segment_counts, segment_revenue = analyze_customer_segments(
+    customer_segmentation_df
+    )
+
+    print("\nKunden pro Segment:")
+    print(segment_counts)
+    
+    print("\nUmsatz pro Segment:")
+    print(segment_revenue)
 
     revenue_per_city = execute_sql_file(
         cursor,
@@ -139,6 +165,7 @@ try:
     plot_revenue_per_city(revenue_df)
     plot_revenue_per_day(revenue_per_day_df)
     plot_revenue_per_month(monthly_revenue_df)
+    plot_revenue_per_segment(customer_segmentation_df)
 
     
 # ==========================================

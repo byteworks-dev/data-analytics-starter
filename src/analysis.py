@@ -50,3 +50,25 @@ def analyze_monthly_revenue(revenue_per_day_df):
     monthly_revenue["date"] = pd.to_datetime(monthly_revenue["date"])
 
     return monthly_revenue
+
+def segment_customers(df):
+    df = df.copy()
+
+    df.loc[df["total_revenue"] >= 400, "segment"] = "High Value"
+
+    df.loc[
+        (df["total_revenue"] >= 250) & (df["total_revenue"] < 400),
+         "segment"
+    ] = "Medium Value"
+
+    df.loc[df["total_revenue"] < 250, "segment"] = "Low Value"
+    return df
+
+
+def analyze_customer_segments(df):
+    segment_counts = df.groupby("segment").size()
+
+    segment_revenue = (
+        df.groupby("segment")["total_revenue"].sum()
+    )
+    return segment_counts, segment_revenue

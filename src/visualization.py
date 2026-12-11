@@ -93,3 +93,18 @@ def plot_revenue_per_month(df):
 
     plt.savefig("data/revenue_per_month.png")
     plt.show()
+
+
+def plot_revenue_per_segment(df):
+    segment_revenue = df.groupby("segment")["total_revenue"].sum()
+
+    plt.bar(segment_revenue.index, segment_revenue.values)
+
+    plt.title("Umsatz pro Kundensegment")
+    plt.xlabel("Kundensegment")
+    plt.ylabel("Umsatz in Euro")
+    plt.grid(axis="y", alpha=0.3)
+
+    plt.tight_layout()
+    plt.savefig("data/revenue_per_segment.png")
+    plt.show()
