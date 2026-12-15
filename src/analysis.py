@@ -2,6 +2,7 @@ import pandas as pd
 
 def analyze_customers(df):
     df = df.copy()
+    df["city"] = df["city"].fillna("Unbekannt")
 
     total_customers = df["customer_count"].sum()
 
@@ -54,14 +55,25 @@ def analyze_monthly_revenue(revenue_per_day_df):
 def segment_customers(df):
     df = df.copy()
 
-    df.loc[df["total_revenue"] >= 400, "segment"] = "High Value"
+    df.loc[df["order_count"] == 0, "segment"] = "No Orders"
 
     df.loc[
-        (df["total_revenue"] >= 250) & (df["total_revenue"] < 400),
-         "segment"
+        (df["order_count"] > 0) & (df["total_revenue"] >= 400),
+        "segment"
+    ] = "High Value"
+
+    df.loc[
+        (df["order_count"] > 0)
+        & (df["total_revenue"] >= 250)
+        & (df["total_revenue"] < 400),
+        "segment"
     ] = "Medium Value"
 
-    df.loc[df["total_revenue"] < 250, "segment"] = "Low Value"
+    df.loc[
+        (df["order_count"] > 0) & (df["total_revenue"] < 250),
+        "segment"
+    ] = "Low Value"
+
     return df
 
 

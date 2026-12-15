@@ -2,7 +2,7 @@ import sqlite3
 import pandas as pd
 from src.analysis import analyze_customers, analyze_orders, find_top_revenue_city, find_best_revenue_day, analyze_monthly_revenue, segment_customers, analyze_customer_segments
 from src.database import execute_sql_file
-from src.visualization import (plot_customers_per_city, plot_revenue_per_city, plot_revenue_per_day, plot_revenue_per_month, plot_revenue_per_segment)
+from src.visualization import (plot_customers_per_city, plot_revenue_per_city, plot_revenue_per_day, plot_revenue_per_month, plot_revenue_per_segment, plot_revenue_per_segment)
 
 # ==========================================
 # 1. FUNKTIONEN
@@ -33,6 +33,9 @@ try:
         connection.executescript(file.read())
 
     with open("sql/06_insert_orders.sql", "r") as file:
+        connection.executescript(file.read())
+
+    with open("sql/18_insert_test_customer.sql", "r") as file:
         connection.executescript(file.read())
 
     connection.commit()
@@ -146,6 +149,14 @@ try:
     print("\nMedian des Bestellwerts:")
     print(f"{orders_median:.2f} €")
 
+    missing_customers = execute_sql_file(
+        cursor,
+        "sql/17_check_missing_customers.sql"
+    )
+
+    print("\nKunden ohne Stadt:")
+    print(missing_customers)
+
     # ==========================================
     # 5. ERGEBNISSE AUSGEBEN
     # ==========================================
@@ -165,6 +176,7 @@ try:
     plot_revenue_per_city(revenue_df)
     plot_revenue_per_day(revenue_per_day_df)
     plot_revenue_per_month(monthly_revenue_df)
+    plot_revenue_per_segment(customer_segmentation_df)
     plot_revenue_per_segment(customer_segmentation_df)
 
     
