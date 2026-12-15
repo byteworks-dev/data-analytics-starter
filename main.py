@@ -3,6 +3,7 @@ import pandas as pd
 from src.analysis import analyze_customers, analyze_orders, find_top_revenue_city, find_best_revenue_day, analyze_monthly_revenue, segment_customers, analyze_customer_segments
 from src.database import execute_sql_file
 from src.visualization import (plot_customers_per_city, plot_revenue_per_city, plot_revenue_per_day, plot_revenue_per_month, plot_revenue_per_segment, plot_revenue_per_segment)
+from src.csv_analysis import load_sales_data, check_missing_values, find_incomplete_orders, get_complete_orders, calculate_revenue, calculate_total_revenue, analyze_revenue_per_customer, find_top_customer, analyze_revenue_per_category
 
 # ==========================================
 # 1. FUNKTIONEN
@@ -179,7 +180,49 @@ try:
     plot_revenue_per_segment(customer_segmentation_df)
     plot_revenue_per_segment(customer_segmentation_df)
 
-    
+# CSV-Daten einlesen
+    sales_df = load_sales_data()
+
+    print("\nCSV-Verkaufsdaten:")
+    print(sales_df)
+
+    missing_values = check_missing_values(sales_df)
+
+    print("\nFehlende Werte pro Spalte:")
+    print(missing_values)
+
+    incomplete_orders = find_incomplete_orders(sales_df)
+
+    print("\nUnvollständige Bestellungen:")
+    print(incomplete_orders)
+
+    complete_orders = get_complete_orders(sales_df)
+
+    print("\nVollständige Bestellungen:")
+    print(complete_orders)
+
+    complete_orders = calculate_revenue(complete_orders)
+
+    print("\nUmsatz pro Bestellung:")
+    print(complete_orders[["order_id", "customer", "revenue"]])
+
+    total_revenue = calculate_total_revenue(complete_orders)
+    print("\nGesamtumsatz:")
+    print(f"{total_revenue:.2f} €")
+
+    revenue_per_customer = analyze_revenue_per_customer(complete_orders)
+    print("\nUmsatz pro Kunde:")
+    print(revenue_per_customer)
+
+    top_customer = find_top_customer(revenue_per_customer)
+
+    print("\nUmsatzstärkster Kunde:")
+    print(f"Kunde: {top_customer['customer']}")
+    print(f"Umsatz: {top_customer['revenue']:.2f} €")
+
+    revenue_per_category = analyze_revenue_per_category(complete_orders)
+    print("\nUmsatz nach Produktkategorie:")
+    print(revenue_per_category)
 # ==========================================
 # 6. VERBINDUNG SCHLIESSEN
 # ==========================================

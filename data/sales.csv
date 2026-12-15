@@ -1,0 +1,16 @@
+
+order_id,customer,product,category,quantity,unit_price,order_date
+201,Rene,Laptop,Electronics,1,899.00,2026-02-01
+202,Janine,Mouse,Electronics,2,25.00,2026-02-02
+203,Kathy,Desk,Furniture,1,249.00,2026-02-03
+204,Thomas,Keyboard,Electronics,1,75.00,2026-02-04
+205,Dirk,Chair,Furniture,2,129.00,2026-02-05
+206,Rene,Monitor,Electronics,1,199.00,2026-02-06
+207,Janine,Desk,Furniture,1,249.00,2026-02-07
+208,Kathy,Mouse,Electronics,3,25.00,2026-02-08
+209,Thomas,Laptop,Electronics,1,899.00,2026-02-09
+210,Dirk,Chair,Furniture,,129.00,2026-02-10
+211,Rene,Keyboard,Electronics,2,75.00,2026-02-11
+212,Janine,Monitor,Electronics,1,,2026-02-12
+213,Kathy,Desk,Furniture,1,249.00,2026-02-13
+214,Thomas,Mouse,Electronics,2,25.00,2026-02-14
