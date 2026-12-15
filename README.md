@@ -1,72 +1,110 @@
 # Data Analytics Starter Project
 
-## Projektbeschreibung
+A practical data analytics project using **Python, SQL, SQLite and pandas**.
 
-Dieses Projekt ist ein praxisorientiertes Data-Analytics-Projekt mit Python, SQL und pandas.
+The project explores customer and order data from a sample online shop. It demonstrates a basic analytics workflow, from querying a relational database to calculating business metrics and creating visualizations.
 
-Anhand eines beispielhaften Onlineshops werden Kunden- und Bestelldaten aus einer SQLite-Datenbank ausgewertet und visualisiert.
+## Project Overview
 
-## Technologien
+The goal is to analyze customer behavior and sales performance using a locally stored SQLite database.
 
-- Python
-- SQL
-- SQLite
-- pandas
-- Matplotlib
-- Git
+The project covers data retrieval, analysis, data quality checks and visualization.
 
-## Durchgeführte Analysen
+## Tech Stack
 
-- Kundenverteilung nach Städten
-- Umsatz pro Stadt
-- Umsatz pro Kunde
-- Umsatzentwicklung pro Tag
-- Umsatz pro Monat
-- Durchschnittlicher und medianer Bestellwert
-- Identifikation des umsatzstärksten Tages
-- Datenqualitätsprüfungen
+- **Python** – Main programming language
+- **SQL** – Data querying and aggregation
+- **SQLite** – Relational database
+- **pandas** – Data manipulation and analysis
+- **Matplotlib** – Data visualization
+- **Git** – Version control
 
-## Visualisierungen
+## Analyses
 
-### Kunden pro Stadt
+The project includes the following analyses:
 
-![Kunden pro Stadt](data/customers_per_city.png)
+- Customer distribution by city
+- Revenue by city
+- Revenue by customer
+- Daily revenue development
+- Monthly revenue development
+- Average and median order value
+- Identification of the highest-revenue day
+- Basic data quality checks
 
-### Umsatz pro Stadt
+## Visualizations
 
-![Umsatz pro Stadt](data/revenue_per_city.png)
+### Customers per City
 
-### Umsatzentwicklung pro Tag
+![Customers per City](data/customers_per_city.png)
 
-![Umsatz pro Tag](data/revenue_per_day.png)
+### Revenue per City
 
-### Umsatz pro Monat
+![Revenue per City](data/revenue_per_city.png)
 
-![Umsatz pro Monat](data/revenue_per_month.png)
+### Daily Revenue
 
-## Projektstruktur
+![Daily Revenue](data/revenue_per_day.png)
 
-- `data/` – generierte Diagramme und lokale Datenbank
-- `sql/` – SQL-Abfragen und Datenbankskripte
-- `src/` – Python-Module für Analyse, Datenbankzugriff und Visualisierung
-- `main.py` – Einstiegspunkt des Projekts
+### Monthly Revenue
 
-## Ausführen
+![Monthly Revenue](data/revenue_per_month.png)
 
-Das Projekt verwendet eine lokale SQLite-Datenbank und eine Python-Umgebung.
+## Project Structure
 
-Pakete können über die Datei `requirements.txt` installiert werden:
+```text
+data-analytics-starter/
+├── data/       # Generated charts and local database
+├── sql/        # SQL queries and database scripts
+├── src/        # Analysis, database and visualization modules
+├── main.py     # Project entry point
+└── requirements.txt
+```
+
+## Getting Started
+
+### Requirements
+
+- Python 3.x
+- pip
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/byteworks-dev/data-analytics-starter.git
+cd data-analytics-starter
+```
+
+Create and activate a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Anschließend kann das Projekt gestartet werden:
+Run the project:
 
 ```bash
 python main.py
 ```
 
-## Ziel
+## Project Goals
 
-Ziel des Projekts ist es, praktische Fähigkeiten in SQL, Python, Datenanalyse und Datenvisualisierung aufzubauen und anhand eines nachvollziehbaren Projekts zu demonstrieren.
+This project is part of my practical learning journey in data analytics.
+
+It helps me develop and demonstrate skills in:
+
+- SQL and relational databases
+- Python-based data analysis
+- Data manipulation with pandas
+- Data visualization
+- Data quality and validation
+
+The project uses an example online shop dataset and is intended as a learning and portfolio project.
